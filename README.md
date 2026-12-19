@@ -6,7 +6,7 @@ An animated page that plays one random clip of a Twitch channel inside a [RungeB
 
 | Parameter | What it is | Default |
 |---|---|---|
-| `canal` | The channel's login | `twitch` |
+| `canal` | The channel's login. Without it there is no clip | none |
 | `texto` | The message, up to 140 characters | none |
 | `vol` | The volume, from 0 to 1 | `0.2` |
 | `dur` | Seconds the overlay shows the page: it leaves just before | `40` |
