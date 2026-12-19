@@ -23,9 +23,9 @@
     .robot { position: absolute; top: 1.9rem; left: 25rem; width: 13rem; animation: pop 0.7s cubic-bezier(0.2, 1.8, 0.4, 1) 0.1s both; }
     .robot img { display: block; width: 100%; transform-origin: 50% 90%; animation: dance 2.4s ease-in-out infinite; }
 
-    .tv { position: absolute; top: 18.6rem; left: 9.3rem; right: 9.3rem; visibility: hidden; }
+    .tv { position: absolute; top: 18.6rem; left: 11.6rem; right: 11.6rem; visibility: hidden; }
     .open .tv { visibility: visible; animation: tv-on 0.8s cubic-bezier(0.5, 0, 0.2, 1) 0.15s both; }
-    .frame { position: relative; padding: 1.6rem 1.6rem 5rem; border-radius: 2.8rem; background: #0b0b12; animation: glow 2.4s ease-in-out infinite alternate; }
+    .frame { position: relative; padding: 1.6rem; border-radius: 2.8rem; background: #0b0b12; animation: glow 2.4s ease-in-out infinite alternate; }
     /* A light that runs around the border. */
     .frame::before {
       content: ""; position: absolute; inset: -0.5rem; z-index: -1; border-radius: 3.3rem;
@@ -40,7 +40,7 @@
     .screen { position: relative; z-index: 1; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 1.5rem; background: #000; }
     video { display: block; width: 100%; height: 100%; object-fit: cover; animation: fade-in 0.5s both; }
 
-    .banner { position: absolute; z-index: 3; left: 50%; bottom: 0.8rem; width: max-content; max-width: 92rem; transform: translate(-50%, -24rem); transition: transform 0.8s cubic-bezier(0.3, 1.3, 0.5, 1); }
+    .banner { position: absolute; z-index: 3; left: 50%; bottom: 0.8rem; width: max-content; max-width: 92rem; transform: translate(-50%, -23rem); transition: transform 0.8s cubic-bezier(0.3, 1.3, 0.5, 1); }
     .open .banner { transform: translate(-50%, 0); }
     .banner-in { animation: pop 0.7s cubic-bezier(0.2, 1.8, 0.4, 1) 0.7s both; }
     .message {
@@ -126,7 +126,7 @@
       });
       // A long message gets smaller until it fits in two lines.
       const lines = () => new Set([...message.children].map((word) => word.offsetTop)).size;
-      for (let size = 4.4; size > 2.2 && lines() > (size > 3.2 ? 1 : 2); size -= 0.1) message.style.fontSize = `${size}rem`;
+      for (let size = 4.4; size > 2.2 && lines() > (size > 2.8 ? 1 : 2); size -= 0.1) message.style.fontSize = `${size}rem`;
     } else document.querySelector('.banner').remove();
 
     const SPARKS = ['♥', '✦', '+', '●', '✦', '♥'];
@@ -137,7 +137,7 @@
       spark.textContent = SPARKS[index % SPARKS.length];
       // Only along the sides: they never cross the clip.
       const side = Math.random() * 4;
-      spark.style.left = `${index % 2 ? 91.5 + side : 2.5 + side}rem`;
+      spark.style.left = `${index % 2 ? 90 + side : 4 + side}rem`;
       spark.style.color = COLORS[index % COLORS.length];
       spark.style.fontSize = `${1.4 + Math.random() * 1.8}rem`;
       spark.style.animationDuration = `${3 + Math.random() * 3}s`;
