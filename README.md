@@ -11,4 +11,4 @@ An animated page that plays one random clip of a Twitch channel inside a [RungeB
 | `vol` | The volume, from 0 to 1 | `0.2` |
 | `dur` | Seconds the overlay shows the page: it leaves just before | `40` |
 
-It also leaves when the clip ends. Clips come from the public API of [twitch.so](https://twitch.so), a third-party service.
+The logo and the message come first, and the frame opens when the clip is ready. It also leaves when the clip ends; without a clip, the logo and the message stay for 10 seconds. Clips come from the public API of [twitch.so](https://twitch.so), a third-party service.
