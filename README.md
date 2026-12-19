@@ -1,6 +1,6 @@
 # RungeBot clip
 
-An animated page that plays one random clip of a Twitch channel inside a [RungeBot](https://rungebot.app) frame, with an optional message. Its background is transparent, to embed it in a stream overlay (1400 × 1050).
+An animated page that plays one random clip of a Twitch channel inside a [RungeBot](https://rungebot.app) frame, with an optional message. Its background is transparent, to embed it in a stream overlay. It fits any size, centered (its shape is 4:3).
 
 `https://nicolas-meilan.github.io/clip/?canal=twitch&vol=0.2&dur=40&texto=Thanks for the raid!`
 

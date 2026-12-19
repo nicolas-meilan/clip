@@ -11,49 +11,51 @@
   <style>
     @property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
     * { box-sizing: border-box; }
+    /* 1rem is a hundredth of the scene, which is 4:3: it fits any size, centered, and the rest stays transparent. */
+    html { font-size: min(1vw, calc(100vh / 75)); }
     html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; }
     body { font-family: Inter, "Segoe UI", "Segoe UI Emoji", system-ui, sans-serif; color: #fff; }
-    .scene { position: relative; width: 100vw; height: 75vw; }
+    .scene { position: absolute; top: calc(50vh - 37.5rem); left: calc(50vw - 50rem); width: 100rem; height: 75rem; }
 
     /* Without a clip there are only the logo and the message, together in the middle. The clip opens the frame between them. */
-    .head { transform: translateY(24vw); transition: transform 0.8s cubic-bezier(0.3, 1.3, 0.5, 1); }
+    .head { transform: translateY(24rem); transition: transform 0.8s cubic-bezier(0.3, 1.3, 0.5, 1); }
     .open .head { transform: none; }
-    .robot { position: absolute; top: 1.3vw; left: 25vw; width: 13vw; animation: pop 0.7s cubic-bezier(0.2, 1.8, 0.4, 1) 0.1s both; }
+    .robot { position: absolute; top: 1.3rem; left: 25rem; width: 13rem; animation: pop 0.7s cubic-bezier(0.2, 1.8, 0.4, 1) 0.1s both; }
     .robot img { display: block; width: 100%; transform-origin: 50% 90%; animation: dance 2.4s ease-in-out infinite; }
 
-    .tv { position: absolute; top: 12.6vw; left: 3vw; right: 3vw; visibility: hidden; }
+    .tv { position: absolute; top: 12.6rem; left: 3rem; right: 3rem; visibility: hidden; }
     .open .tv { visibility: visible; animation: tv-on 0.8s cubic-bezier(0.5, 0, 0.2, 1) 0.15s both; }
-    .frame { position: relative; padding: 1.6vw 1.6vw 5vw; border-radius: 2.8vw; background: #0b0b12; animation: glow 2.4s ease-in-out infinite alternate; }
+    .frame { position: relative; padding: 1.6rem 1.6rem 5rem; border-radius: 2.8rem; background: #0b0b12; animation: glow 2.4s ease-in-out infinite alternate; }
     /* A light that runs around the border. */
     .frame::before {
-      content: ""; position: absolute; inset: -0.5vw; z-index: -1; border-radius: 3.3vw;
+      content: ""; position: absolute; inset: -0.5rem; z-index: -1; border-radius: 3.3rem;
       background: conic-gradient(from var(--turn), #8f6bff, #e879f9, #fff, #22d3ee, #8f6bff 45%, #4c1d95 70%, #8f6bff);
       animation: turn 4s linear infinite;
     }
     .frame::after {
       content: ""; position: absolute; inset: 0; border-radius: inherit;
-      background: linear-gradient(#a98bff1f 0.12vw, transparent 0.12vw) 0 0 / 3vw 3vw, linear-gradient(90deg, #a98bff1f 0.12vw, transparent 0.12vw) 0 0 / 3vw 3vw;
+      background: linear-gradient(#a98bff1f 0.12rem, transparent 0.12rem) 0 0 / 3rem 3rem, linear-gradient(90deg, #a98bff1f 0.12rem, transparent 0.12rem) 0 0 / 3rem 3rem;
       animation: grid 3s linear infinite;
     }
-    .screen { position: relative; z-index: 1; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 1.5vw; background: #000; }
+    .screen { position: relative; z-index: 1; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 1.5rem; background: #000; }
     video { display: block; width: 100%; height: 100%; object-fit: cover; animation: fade-in 0.5s both; }
 
-    .banner { position: absolute; z-index: 3; left: 50%; bottom: 0.8vw; width: max-content; max-width: 92vw; transform: translate(-50%, -24vw); transition: transform 0.8s cubic-bezier(0.3, 1.3, 0.5, 1); }
+    .banner { position: absolute; z-index: 3; left: 50%; bottom: 0.8rem; width: max-content; max-width: 92rem; transform: translate(-50%, -24rem); transition: transform 0.8s cubic-bezier(0.3, 1.3, 0.5, 1); }
     .open .banner { transform: translate(-50%, 0); }
     .banner-in { animation: pop 0.7s cubic-bezier(0.2, 1.8, 0.4, 1) 0.7s both; }
     .message {
-      position: relative; overflow: hidden; padding: 1.1vw 3.4vw 1.3vw; border: 0.35vw solid #fff; border-radius: 2.4vw; text-align: center; text-wrap: balance;
-      font-size: 4.4vw; font-weight: 900; line-height: 1.2; text-shadow: 0 0.25vw 0 #3b0764aa;
-      background: linear-gradient(100deg, #7c3aed, #db2777, #8f6bff, #7c3aed) 0 0 / 300% 100%; box-shadow: 0 0.8vw 2vw #000a;
+      position: relative; overflow: hidden; padding: 1.1rem 3.4rem 1.3rem; border: 0.35rem solid #fff; border-radius: 2.4rem; text-align: center; text-wrap: balance;
+      font-size: 4.4rem; font-weight: 900; line-height: 1.2; text-shadow: 0 0.25rem 0 #3b0764aa;
+      background: linear-gradient(100deg, #7c3aed, #db2777, #8f6bff, #7c3aed) 0 0 / 300% 100%; box-shadow: 0 0.8rem 2rem #000a;
       animation: slide 5s linear infinite, pulse 1.2s ease-in-out infinite alternate;
     }
     .message::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 42%, #ffffff80 50%, transparent 58%) 150% 0 / 250% 100% no-repeat; animation: shine 3s ease-in-out 2s infinite; }
     .word { display: inline-block; animation: word-in 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) both, hop 3.2s ease-in-out infinite; }
     /* The name in big letters, next to the robot: it comes out from behind it. */
-    .brand { position: absolute; top: 2.2vw; left: 39.5vw; font-size: 8vw; font-weight: 900; line-height: 1; letter-spacing: -0.02em; filter: drop-shadow(0 0.3vw 0 #2e1065) drop-shadow(0 0 1vw #8f6bff); animation: name-in 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) 0.4s both; }
+    .brand { position: absolute; top: 2.2rem; left: 39.5rem; font-size: 8rem; font-weight: 900; line-height: 1; letter-spacing: -0.02em; filter: drop-shadow(0 0.3rem 0 #2e1065) drop-shadow(0 0 1rem #8f6bff); animation: name-in 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) 0.4s both; }
     .brand span { display: inline-block; padding: 0 0.1em 0.12em; color: transparent; background: linear-gradient(100deg, #fff, #d8b4fe, #a98bff, #f0abfc, #fff) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; animation: slide 4s linear infinite, beat 1.2s ease-in-out infinite alternate; }
 
-    .spark { position: absolute; z-index: 2; bottom: 4vw; color: #a98bff; font-weight: 900; text-shadow: 0 0 1vw currentColor; opacity: 0; }
+    .spark { position: absolute; z-index: 2; bottom: 4rem; color: #a98bff; font-weight: 900; text-shadow: 0 0 1rem currentColor; opacity: 0; }
     .open .spark { animation: rise linear infinite; }
 
     .scene.leaving .spark { display: none; }
@@ -65,23 +67,23 @@
 
     @keyframes tv-on { 0% { transform: scale(0, 0.012); filter: brightness(6); } 45% { transform: scale(1, 0.012); filter: brightness(6); } 100% { transform: none; filter: none; } }
     @keyframes tv-off { 0% { transform: none; filter: none; } 55% { transform: scale(1, 0.012); filter: brightness(6); opacity: 1; } 99% { transform: scale(0, 0.012); filter: brightness(6); opacity: 1; } 100% { transform: scale(0); opacity: 0; } }
-    @keyframes duck { from { transform: none; } 99% { visibility: visible; } to { transform: translateY(16vw); visibility: hidden; } }
-    @keyframes dance { 0%, 100% { transform: rotate(-6deg); } 25% { transform: translateY(-0.9vw); } 50% { transform: rotate(6deg); } 75% { transform: translateY(-0.9vw); } }
-    @keyframes name-in { from { opacity: 0; transform: translateX(-24vw) scale(0.3); } }
-    @keyframes name-out { to { opacity: 0; transform: translateX(-24vw) scale(0.3); } }
+    @keyframes duck { from { transform: none; } 99% { visibility: visible; } to { transform: translateY(16rem); visibility: hidden; } }
+    @keyframes dance { 0%, 100% { transform: rotate(-6deg); } 25% { transform: translateY(-0.9rem); } 50% { transform: rotate(6deg); } 75% { transform: translateY(-0.9rem); } }
+    @keyframes name-in { from { opacity: 0; transform: translateX(-24rem) scale(0.3); } }
+    @keyframes name-out { to { opacity: 0; transform: translateX(-24rem) scale(0.3); } }
     @keyframes beat { from { transform: none; } to { transform: scale(1.05); } }
-    @keyframes glow { from { box-shadow: 0 0 1.2vw #8f6bff66; } to { box-shadow: 0 0 2.8vw #c084fccc; } }
+    @keyframes glow { from { box-shadow: 0 0 1.2rem #8f6bff66; } to { box-shadow: 0 0 2.8rem #c084fccc; } }
     @keyframes turn { to { --turn: 360deg; } }
-    @keyframes grid { to { background-position: 3vw 3vw, 3vw 3vw; } }
+    @keyframes grid { to { background-position: 3rem 3rem, 3rem 3rem; } }
     @keyframes fade-in { from { opacity: 0; } }
-    @keyframes pop { from { transform: translateY(4vw) scale(0) rotate(-8deg); } to { transform: none; } }
-    @keyframes pop-out { from { transform: none; } to { transform: translateY(3vw) scale(0) rotate(8deg); } }
+    @keyframes pop { from { transform: translateY(4rem) scale(0) rotate(-8deg); } to { transform: none; } }
+    @keyframes pop-out { from { transform: none; } to { transform: translateY(3rem) scale(0) rotate(8deg); } }
     @keyframes slide { to { background-position: -300% 0; } }
     @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.025); } }
     @keyframes shine { 0% { background-position: 150% 0; } 45%, 100% { background-position: -80% 0; } }
     @keyframes word-in { from { opacity: 0; scale: 0; } }
-    @keyframes hop { 0%, 14%, 100% { transform: none; } 7% { transform: translateY(-0.7vw) rotate(-3deg); } }
-    @keyframes rise { 0% { opacity: 0; transform: translateY(0) rotate(0) scale(0.4); } 15% { opacity: 1; } 80% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-56vw) rotate(220deg) scale(1.1); } }
+    @keyframes hop { 0%, 14%, 100% { transform: none; } 7% { transform: translateY(-0.7rem) rotate(-3deg); } }
+    @keyframes rise { 0% { opacity: 0; transform: translateY(0) rotate(0) scale(0.4); } 15% { opacity: 1; } 80% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-56rem) rotate(220deg) scale(1.1); } }
   </style>
 </head>
 <body>
@@ -124,7 +126,7 @@
       });
       // A long message gets smaller until it fits in two lines.
       const lines = () => new Set([...message.children].map((word) => word.offsetTop)).size;
-      for (let size = 4.4; size > 2.2 && lines() > (size > 3.2 ? 1 : 2); size -= 0.1) message.style.fontSize = `${size}vw`;
+      for (let size = 4.4; size > 2.2 && lines() > (size > 3.2 ? 1 : 2); size -= 0.1) message.style.fontSize = `${size}rem`;
     } else document.querySelector('.banner').remove();
 
     const SPARKS = ['♥', '✦', '+', '●', '✦', '♥'];
@@ -135,9 +137,9 @@
       spark.textContent = SPARKS[index % SPARKS.length];
       // Only along the sides: they never cross the clip.
       const side = Math.random() * 4;
-      spark.style.left = `${index % 2 ? 95 + side * 0.7 : side * 0.7}vw`;
+      spark.style.left = `${index % 2 ? 95 + side * 0.7 : side * 0.7}rem`;
       spark.style.color = COLORS[index % COLORS.length];
-      spark.style.fontSize = `${1.4 + Math.random() * 1.8}vw`;
+      spark.style.fontSize = `${1.4 + Math.random() * 1.8}rem`;
       spark.style.animationDuration = `${3 + Math.random() * 3}s`;
       spark.style.animationDelay = `${0.8 + Math.random() * 4}s`;
       scene.append(spark);
